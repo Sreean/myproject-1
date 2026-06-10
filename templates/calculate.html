@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+    <style>
+        body{
+            background-color: rgb(166, 221, 221);
+        }
+        form{
+            justify-self: center;
+            padding-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    
+    <form action="{% url 'rslt' %}" method="POST">
+        {% csrf_token %}
+        <h2>Calculator</h2>
+        <label>First Number:</label>
+        <input type="number" name="num1" step="any" required><br><br>
+
+        <label>Second Number:</label>
+        <input type="number" name="num2" step="any" required><br><br>
+
+          <label>Operation:</label>
+        <select name="operation" required>
+            <option value="add">Addition (+)</option>
+            <option value="subtract">Subtraction (-)</option>
+            <option value="multiply">Multiplication (*)</option>
+            <option value="divide">Division (/)</option>
+        </select><br><br>
+
+        <button type="submit">Calculate</button>
+    </form>
+</body>
+</html>

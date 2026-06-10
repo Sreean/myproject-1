@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculation Result</title>
+</head>
+<body>
+    <h2>Calculation Result</h2>
+    
+    {% if error %}
+        <h3 style="color: red;">Error: {{ error }}</h3>
+    {% else %}
+        <p><strong>Operation:</strong> {{ operation }}</p>
+        <p><strong>Equation:</strong> {{ n1 }} and {{ n2 }}</p>
+        <h3>Result: {{ S }}</h3>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'sum' %}">Back to Calculator</a>
+</body>
+</html>
